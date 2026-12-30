@@ -7,6 +7,7 @@ import socket
 import sys
 import weakref
 from collections import defaultdict
+from contextlib import suppress
 from dataclasses import dataclass
 from typing import Any
 
@@ -521,11 +522,9 @@ class _ResourceHookDispatcher:
             if res.ref is not None and res.is_closed_fn is not None:
                 obj = res.ref()
                 if obj is not None:
-                    try:
+                    with suppress(Exception):
                         if res.is_closed_fn(obj):
                             continue
-                    except Exception:
-                        pass
 
             tracker.record_unclosed_resource(
                 nodeid,

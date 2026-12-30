@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pytest-async-diag"
-version = "0.1.0"
+version = "1.0.1"
 description = "Unified async lifecycle hygiene, event-loop diagnostics, and cancellation fault injection for pytest."
 readme = "README.md"
 license = "Apache-2.0"
@@ -34,7 +34,7 @@ keywords = [
     "structured-concurrency",
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Framework :: AsyncIO",
     "Framework :: AnyIO",
     "Framework :: Pytest",
@@ -102,7 +102,10 @@ line-length = 100
 src = ["src", "tests"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "SIM", "W"]
+select = ["E", "F", "I", "UP", "B", "SIM", "W", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
 
 [tool.mypy]
 python_version = "3.10"

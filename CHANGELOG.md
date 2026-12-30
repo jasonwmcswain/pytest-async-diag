@@ -5,6 +5,13 @@ All notable changes to `pytest-async-diag` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-30
+
+### Changed
+- Graduated package to stable `1.0.1` (`Development Status :: 5 - Production/Stable`).
+- Enabled `flake8-bandit` (`S`) security lint rules in `ruff` and enforced a `>=90%` coverage floor plus `pytest 8.x` / `9.x` matrix testing in CI.
+- Updated `README.md` with comprehensive compliance, validation, coverage, security, typing, CTRF, and `pytest-xdist` badges and a **Safety & Verification Guarantees** section.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added

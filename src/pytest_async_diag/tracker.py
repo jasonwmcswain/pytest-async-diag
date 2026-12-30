@@ -12,7 +12,7 @@ import traceback
 import weakref
 from collections import defaultdict
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
@@ -518,7 +518,7 @@ class AsyncLifecycleTracker:
             for task in cancellable:
                 task.cancel()
             if cancellable:
-                try:
+                with suppress(Exception):
 
                     async def _drain() -> None:
                         await asyncio.wait_for(
@@ -527,8 +527,6 @@ class AsyncLifecycleTracker:
                         )
 
                     run_fn(_drain())
-                except Exception:
-                    pass
 
     def _on_asyncgen_firstiter(self, agen: Any) -> None:
         frame = self.active_thread_frame()

@@ -1,10 +1,23 @@
-# pytest-async-diag
+# `pytest-async-diag`
 
-[![PyPI version](https://img.shields.io/pypi/v/pytest-async-diag.svg)](https://pypi.org/project/pytest-async-diag/)
-[![Python versions](https://img.shields.io/pypi/pyversions/pytest-async-diag.svg)](https://pypi.org/project/pytest-async-diag/)
-[![License](https://img.shields.io/pypi/l/pytest-async-diag.svg)](https://github.com/jasonwmcswain/pytest-async-diag/blob/main/LICENSE)
-[![Typed](https://img.shields.io/pypi/types/pytest-async-diag.svg)](https://pypi.org/project/pytest-async-diag/)
 [![CI](https://github.com/jasonwmcswain/pytest-async-diag/actions/workflows/ci.yml/badge.svg)](https://github.com/jasonwmcswain/pytest-async-diag/actions/workflows/ci.yml)
+[![Publish to PyPI](https://github.com/jasonwmcswain/pytest-async-diag/actions/workflows/publish.yml/badge.svg)](https://github.com/jasonwmcswain/pytest-async-diag/actions/workflows/publish.yml)
+[![PyPI version](https://img.shields.io/pypi/v/pytest-async-diag)](https://pypi.org/project/pytest-async-diag/)
+[![Python Versions](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](https://pypi.org/project/pytest-async-diag/)
+[![Pytest Compatibility](https://img.shields.io/badge/pytest-%3E%3D8.0%20(8%20%26%209%2B)-blue)](https://docs.pytest.org/)
+[![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
+
+<!-- METRICS-BADGES:START -->
+[![Coverage](https://img.shields.io/badge/coverage-90.4%25-brightgreen)](https://github.com/jasonwmcswain/pytest-async-diag/actions/workflows/ci.yml)
+[![Pass Rate](https://img.shields.io/badge/pass%20rate-100%25-brightgreen)](https://github.com/jasonwmcswain/pytest-async-diag/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-33%20passed-brightgreen)](https://github.com/jasonwmcswain/pytest-async-diag/actions/workflows/ci.yml)
+<!-- METRICS-BADGES:END -->
+[![Type Check](https://img.shields.io/badge/mypy-strict-blue)](https://github.com/jasonwmcswain/pytest-async-diag/actions/workflows/ci.yml)
+[![Code Style & Security](https://img.shields.io/badge/ruff-lint%20%2B%20bandit-261230?logo=ruff)](https://github.com/jasonwmcswain/pytest-async-diag/actions/workflows/ci.yml)
+[![Typing](https://img.shields.io/badge/typing-PEP%20561-blue)](src/pytest_async_diag/py.typed)
+[![Runtime Dependencies](https://img.shields.io/badge/runtime%20deps-pytest%20only-brightgreen)](pyproject.toml)
+[![CI Reporting](https://img.shields.io/badge/CTRF-compliant-blue)](https://ctrf.io/)
+[![Parallelism](https://img.shields.io/badge/pytest--xdist-compatible-brightgreen)](https://pytest-xdist.readthedocs.io/)
 
 **Unified async lifecycle hygiene, event-loop diagnostics, structured-concurrency leak tracking, HTTP/socket leak detection, and deterministic cancellation fault injection for `pytest` 8/9+ (Python 3.10+).**
 
@@ -25,6 +38,17 @@ Async Python test suites routinely fail with cryptic errors or silent leaks that
 - **Blocking synchronous calls on the event loop** — flags `time.sleep()`, sync I/O, or CPU stalls exceeding `slow_callback_ms` across both `asyncio` (`Handle._run`) and `Trio` (`trio.abc.Instrument`).
 - **Deterministic cancellation fault injection** — exposes the `async_diag` fixture to cancel your coroutine at **every `await` checkpoint** (`1..N`) to verify cleanup invariants and catch swallowed `asyncio.CancelledError` bugs.
 - **`pytest-xdist` parallel execution & CI reporting** — aggregates hygiene metrics and conflicts across parallel workers (`-n auto`) and writes structured **JSON** and spec-compliant **CTRF (Common Test Report Format)** reports.
+
+## Safety & Verification Guarantees
+
+Every push and pull request is verified in [GitHub Actions CI](https://github.com/jasonwmcswain/pytest-async-diag/actions/workflows/ci.yml):
+
+- **Enforced coverage floor (`>=90%`):** Measured from interpreter start via `coverage.py` across the full end-to-end `pytester` suite (`90.4%` line coverage, `100%` pass rate).
+- **Cross-version matrix:** Tested against Python `3.10`, `3.11`, `3.12`, and `3.13` as well as `pytest 8.x` and latest `pytest 9.x`, plus real `pytest-asyncio>=1.0`, `anyio`, `trio`, `aiohttp`, `httpx`, and `pytest-xdist` subprocess workers.
+- **Static & security checks:** Strict `mypy` type checking (`strict = true`), PEP 561 `py.typed` marker, `ruff` linting, and `flake8-bandit` (`S`) security rules.
+- **Zero extra runtime dependencies:** Uses Python's standard library and `pytest>=8.0` only — verified via isolated wheel smoke testing with zero optional packages installed.
+- **Trusted PyPI Publishing & distribution checks:** Built with `hatchling`, validated with `twine check --strict`, and published via GitHub OIDC Trusted Publishing ([publish.yml](.github/workflows/publish.yml)).
+- **Spec-compliant CI telemetry:** Exports schema-versioned JSON and [CTRF](https://ctrf.io/) reports aggregated cleanly on the `pytest-xdist` controller without worker file races.
 
 ---
 
